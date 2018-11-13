@@ -1,4 +1,16 @@
-# Kuber-what?
-This wiki post will give you an idea about what Kubernetes is, where and when it is needed, and how it can help you and your organization.
+# What is Kubernetes
+* Kubernetes is an open source **orchestration** system for Docker containers
+  * It lets you schedule **containers** on a cluster of machines
 
-![Kuber-what?](https://stackify.com/wp-content/uploads/2018/03/docker-vs-kubernetes-881x441.jpg)
+  * You can run **multiple containers** on one machine
+
+  * You can run long running **services** (like web applications)
+
+  * Kubernetes will **manage** the state of these containers 
+    * Can start the container on specific nodes
+
+    * Will restart a container when it gets killed
+
+    * Can move containers from one node to another node
+* 
+
