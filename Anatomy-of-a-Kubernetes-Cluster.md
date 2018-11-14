@@ -53,7 +53,7 @@ A Pod always runs on a **Node**. A Node is a worker machine in Kubernetes and ma
     * When using Deployments, updating the image version, pods are terminated and new pods take the place of older pods
 
 ```
-+----------------------------------------------------------------------+       +---------------+       +----------+     
+ +----------------------------------------------------------------------+       +---------------+       +----------+     
   NODE1          +-----------+       +------------+     +-------------+ |       |    SERVICE:   |       |          |     
  |               |  KUBELET  |       | KUBE-PROXY | +---|  IP TABLES  |---------| LOAD BALANCER |-------| INTERNET |     
  |               +-----------+       +------------+ |   +-------------+ |       |               |       |          |     
