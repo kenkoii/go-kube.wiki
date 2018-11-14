@@ -39,3 +39,39 @@ spec:
 
 * `template` is where our pod definition goes, it similar to how we defined our Pod yml file.
 
+### Creating the ReplicationController
+
+Again we use the `kubectl create -f <path to yaml>` command to create our replication controller.
+
+![image](https://user-images.githubusercontent.com/11359825/48478123-5666e380-e83e-11e8-8f22-88152a0da4ca.png)
+
+And checking the pods, should give us:
+
+![image](https://user-images.githubusercontent.com/11359825/48478137-5d8df180-e83e-11e8-800b-074a0182c041.png)
+ 
+If we try to delete one of the pods using the command `kubectl delete pod <pod name>`
+
+![image](https://user-images.githubusercontent.com/11359825/48478282-ca08f080-e83e-11e8-825f-b588f2377ed6.png)
+
+The replication controller will immediately spawn another replica because it ensures that there are always `2` replicas that should be running as specified in our yaml file earlier.
+
+## Scaling
+
+There are 2 ways of scaling our replicas. First way is by specifying path of yaml file, and the second way is to specify the replication controller name.
+
+If you forget the name of the replication controller you can either check your yaml file or just type `kubectl get rc`. Your replication controller should be listed there.
+
+### Scaling by Name
+
+`kubectl scale --replicas=4 rc/<rc-name>`
+
+![image](https://user-images.githubusercontent.com/11359825/48478941-b78fb680-e840-11e8-8ca6-c9256cf9cced.png)
+
+### Scaling by Yaml path
+
+`kubectl scale --replicas=2 -f <path of yaml>`
+
+Which should still give you the same result:
+
+![image](https://user-images.githubusercontent.com/11359825/48478926-ad6db800-e840-11e8-853a-f4d696de173b.png)
+
