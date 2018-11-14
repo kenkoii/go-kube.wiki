@@ -102,3 +102,42 @@ A Pod always runs on a **Node**. A Node is a worker machine in Kubernetes and ma
     * NodePort: a port that is the same on each node that is also reachable externally
 
     * LoadBalancer: a LoadBalancer created by the cloud provider that will route external traffic to every node on the NodePort (ELB on AWS, Cloud Loadbalancer on GCP)
+
+
+## ReplicationController
+
+* Scaling in Kubernetes can be done using the replication Controller
+
+* The replication controller will ensure a specified number of pod replicas will run at all time
+
+* A pod created with the replica controller will automatically be replaced if they fail, get deleted, or are terminated
+
+## ReplicaSet
+* Newer version and Next-generation Replication Controller
+
+* Supports a new selector that can do selection filtering according to a set of values
+    * e.g. "environment" either "dev or "q"
+
+    * not only based on equality, like the Replication Controller
+        * e.g. "environment" == "dev"
+* Deployment uses ReplicaSet rather than the ReplicationController
+
+## Deployments
+* A deployment declaration in Kubernetes allows you to do app deployments and updates
+
+* When using the deployment object, you define the state of your application
+    * Kubernetes will then make sure the clusters matches your desired state
+* Just using the replication controller or replication set might be cumbersome to deploy apps
+    * Too much manual work
+
+    * The deployment object is easier to use and gives you more possibilities
+* With a deployment object you can:
+    * Create a deployment (e.g. deploying an app)
+
+    * Update a deployment (e.g. deploying a new version)
+
+    * Do rolling updates (zero downtime deployments)
+
+    * Roll back to a previous version
+
+    * Pause/Resume a deployment (e.g. to roll-out to only a certain percentage)
