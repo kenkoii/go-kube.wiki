@@ -35,9 +35,42 @@ spec:
 
 This command creates a resource based of the config/yaml file. In this case, it creates a **Pod**.
 
+## Viewing Pods
+
 We can now then view this pod with the command `kubectl get pods`
 
 ![image](https://user-images.githubusercontent.com/11359825/48466322-7b4c5e00-e820-11e8-8326-b06241840a53.png)
 
 It should now say it is running, if it encounters an error the status should show something else.
 
+## Connecting to a Pod
+
+`kubectl exec <pod name> -it -- <command>` runs a command on the container in the pod.
+
+If the pod definition contains multiple containers, you need to add a `-c <container name>` flag to indicate which container to access.
+
+![image](https://user-images.githubusercontent.com/11359825/48466840-f19d9000-e821-11e8-978e-5bcd56341273.png)
+
+The command is very similar to the `docker exec` command. In this example I am running a shell on the container inside the pod.
+
+Another way of accessing a container is using the attach command. 
+
+![image](https://user-images.githubusercontent.com/11359825/48467001-8b653d00-e822-11e8-8777-36f5ca85042a.png)
+
+`kubectl attach <pod name> -i` attaches the pod to our running proccess.
+
+## Accessing the pod
+
+### Port Forwarding
+
+The easiest way to access a pod is by `Port Forwarding`. This can be done using the `kubectl port-forward <pod name> <local port>:<container port>` command.
+
+![image](https://user-images.githubusercontent.com/11359825/48467276-645b3b00-e823-11e8-9ff8-2e680f69be2f.png)
+
+The container should be now accessible at `localhost:<local port indicated>`.
+
+![image](https://user-images.githubusercontent.com/11359825/48467332-89e84480-e823-11e8-8522-bd6b1c0f4400.png)
+
+However, this method is not a realistic way to handle traffic since You cannot access the pod from outside the cluster.
+
+Take a look at services and how to expose your app to the internet here.
