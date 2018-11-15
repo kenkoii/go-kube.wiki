@@ -10,4 +10,8 @@ This wiki post will give you an idea about what Kubernetes is, where and when it
 6. [Deployments: Kubernetes Magic](https://github.com/kenkoii/go-kube/wiki/Deployments:-Kubernetes-Magic)
 7. [Kubectl Useful Commands](https://github.com/kenkoii/go-kube/wiki/Kubernetes-Useful-Commands)
 
+
+***
+
+
 ![Kuber-what?](https://stackify.com/wp-content/uploads/2018/03/docker-vs-kubernetes-881x441.jpg)
