@@ -75,3 +75,11 @@ Which should still give you the same result:
 
 ![image](https://user-images.githubusercontent.com/11359825/48478926-ad6db800-e840-11e8-853a-f4d696de173b.png)
 
+## Replica Set
+
+**Replica Set** is the next-generation Replication Controller. It supports a new selector that can do selection based on filtering according to a set of values.
+* e.g. `environment` either `dev` or `qa`
+
+* not only based on equality like the Replication Controller
+
+This **Replica Set**, rather than the Replication Controller, is used by the Deployment object. I won't be discussing this since it is very similar to what the Replication Controller does.
